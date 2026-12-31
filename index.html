@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Orcamento Energia Solar - LT Solucoes</title>
+</head>
+<body>
+<h1>Orcamento Energia Solar</h1>
+<p>LT Solucoes Eletrica</p>
+<label>Valor da conta de luz (R$):</label>
+<input type="number" id="conta">
+<br><br>
+<label>Horas de autonomia desejadas:</label>
+<input type="number" id="autonomia">
+<br><br>
+<button onclick="calcular()">Calcular</button>
+<div id="resultado"></div>
+<script>
+function calcular() {
+  let conta = parseFloat(document.getElementById("conta").value);
+  let autonomia = parseFloat(document.getElementById("autonomia").value);
+  let consumo = conta / 0.90;
+  let paineis = Math.ceil(consumo / 65);
+  let potencia = paineis * 550 / 1000;
+  let inversor = Math.ceil(potencia);
+  let economia = conta - 60;
+  let bateriaKwh = (consumo / 30) * (autonomia / 24) * 1.2;
+  let baterias = Math.ceil(bateriaKwh / 5);
+  document.getElementById("resultado").innerHTML =
+    "<p>Consumo estimado: " + consumo.toFixed(1) + " kWh/mes</p>" +
+    "<p>Paineis de 550W: " + paineis + "</p>" +
+    "<p>Potencia do sistema: " + potencia.toFixed(2) + " kWp</p>" +
+    "<p>Inversor hibrido sugerido: " + inversor + " kW</p>" +
+    "<p>Economia mensal estimada: R$ " + economia.toFixed(2) + "</p>" +
+    "<p>Bateria para " + autonomia + "h: " + bateriaKwh.toFixed(1) + " kWh</p>" +
+    "<p>Baterias de litio de 5 kWh: " + baterias + "</p>";
+}
+</script>
+</body>
+</html>
