@@ -1,5 +1,5 @@
 import math
-print("Orcamento Solar Hibrido - LT Solucoes")
+print("Orcamento Energia Solar")
 conta_luz = float(input("Valor da conta de luz (R$): "))
 autonomia_horas = float(input("Horas de autonomia desejadas: "))
 preco_kwh = 0.90
